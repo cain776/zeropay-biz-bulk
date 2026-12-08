@@ -18,11 +18,7 @@
       --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -37,7 +33,6 @@
       flex-direction: column;
     }
 
-    /* ==================== 상단 시안 스위처 헤더 ==================== */
     .preview-topbar {
       position: relative;
       z-index: 500;
@@ -109,10 +104,7 @@
       margin-right: 2px;
     }
 
-    /* ==================== 세련된 커스텀 셀렉트박스 ==================== */
-    .custom-select {
-      position: relative;
-    }
+    .custom-select { position: relative; }
 
     .select-trigger {
       display: inline-flex;
@@ -120,7 +112,7 @@
       justify-content: space-between;
       gap: 12px;
       height: 38px;
-      min-width: 318px;
+      min-width: 338px;
       padding: 0 12px 0 10px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -129,7 +121,7 @@
       font-family: inherit;
       cursor: pointer;
       box-shadow: 0 2px 10px rgba(7, 12, 26, 0.24);
-      transition: box-shadow 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
     .select-trigger:hover {
@@ -194,9 +186,7 @@
       flex-shrink: 0;
     }
 
-    .ver-tag[hidden] {
-      display: none;
-    }
+    .ver-tag[hidden] { display: none; }
 
     .trigger-chevron {
       width: 16px;
@@ -211,13 +201,14 @@
       color: var(--accent);
     }
 
-    /* 드롭다운 팝오버 패널 */
     .select-popover {
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 366px;
+      width: 396px;
       max-width: calc(100vw - 24px);
+      max-height: min(78vh, 560px);
+      overflow-y: auto;
       padding: 6px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.98);
@@ -238,13 +229,28 @@
       transform: translateY(0) scale(1);
     }
 
+    .group-header {
+      padding: 8px 10px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #8A94A6;
+      text-transform: uppercase;
+    }
+
+    .group-divider {
+      height: 1px;
+      margin: 6px 8px;
+      background: #EEF1F6;
+    }
+
     .select-option {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: none;
       border-radius: 10px;
       background: transparent;
@@ -254,17 +260,8 @@
       transition: background-color 0.14s ease;
     }
 
-    .select-option + .select-option {
-      margin-top: 2px;
-    }
-
-    .select-option:hover {
-      background: #F5F7FC;
-    }
-
-    .select-option[aria-selected="true"] {
-      background: #F1F4FF;
-    }
+    .select-option:hover { background: #F5F7FC; }
+    .select-option[aria-selected="true"] { background: #F1F4FF; }
 
     .option-left {
       display: flex;
@@ -324,7 +321,6 @@
       transform: scale(1);
     }
 
-    /* 단독 열기 보조 버튼 */
     .standalone-link {
       display: inline-flex;
       align-items: center;
@@ -348,7 +344,6 @@
       color: #FFFFFF;
     }
 
-    /* ==================== 시안 뷰어 프레임 ==================== */
     .preview-stage {
       flex: 1;
       min-height: 0;
@@ -364,41 +359,12 @@
     }
 
     @media (max-width: 720px) {
-      .preview-topbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 10px 14px;
-      }
-
-      .topbar-pill {
-        display: none;
-      }
-
-      .topbar-controls {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .switcher-label {
-        display: none;
-      }
-
-      .custom-select {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .select-trigger {
-        width: 100%;
-        min-width: 0;
-      }
-
-      .select-popover {
-        left: 0;
-        right: auto;
-        width: 100%;
-      }
+      .preview-topbar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+      .topbar-pill, .switcher-label { display: none; }
+      .topbar-controls { width: 100%; justify-content: space-between; }
+      .custom-select { flex: 1; min-width: 0; }
+      .select-trigger { width: 100%; min-width: 0; }
+      .select-popover { left: 0; right: auto; width: 100%; }
     }
   </style>
 </head>
@@ -423,8 +389,8 @@
           aria-labelledby="switcherLabel triggerTitle"
         >
           <span class="trigger-main">
-            <span class="ver-chip" id="triggerChip">V3</span>
-            <span class="trigger-text" id="triggerTitle">파스텔 3D 히어로 통합 시안</span>
+            <span class="ver-chip" id="triggerChip">B2</span>
+            <span class="trigger-text" id="triggerTitle">퍼블리싱 키트 · 파스텔 3D 통합</span>
             <span class="ver-tag" id="triggerTag">NEW</span>
           </span>
           <svg class="trigger-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -432,59 +398,7 @@
           </svg>
         </button>
 
-        <ul class="select-popover" id="selectPopover" role="listbox" aria-labelledby="switcherLabel">
-          <li role="presentation">
-            <button type="button" class="select-option" role="option" data-ver="3" aria-selected="true">
-              <span class="option-left">
-                <span class="ver-chip">V3</span>
-                <span class="option-copy">
-                  <span class="option-title-row">
-                    <span class="option-title">파스텔 3D 히어로 통합 시안</span>
-                    <span class="ver-tag">NEW</span>
-                  </span>
-                  <span class="option-desc">히어로 · 이용절차 · 더 알아보기 소프트 3D 톤앤매너 통일</span>
-                </span>
-              </span>
-              <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </li>
-
-          <li role="presentation">
-            <button type="button" class="select-option" role="option" data-ver="2" aria-selected="false">
-              <span class="option-left">
-                <span class="ver-chip">V2</span>
-                <span class="option-copy">
-                  <span class="option-title-row">
-                    <span class="option-title">코발트 선물상자 히어로 시안</span>
-                  </span>
-                  <span class="option-desc">코발트·골드 리본 히어로 + 3D 이용절차 · 더 알아보기</span>
-                </span>
-              </span>
-              <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </li>
-
-          <li role="presentation">
-            <button type="button" class="select-option" role="option" data-ver="1" aria-selected="false">
-              <span class="option-left">
-                <span class="ver-chip">V1</span>
-                <span class="option-copy">
-                  <span class="option-title-row">
-                    <span class="option-title">기존 법인 대량구매 시안</span>
-                  </span>
-                  <span class="option-desc">전국 지역별 상품권 지도 · 공지사항 중심 초기 시안</span>
-                </span>
-              </span>
-              <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </li>
-        </ul>
+        <ul class="select-popover" id="selectPopover" role="listbox" aria-labelledby="switcherLabel"></ul>
       </div>
 
       <a href="./landing.html?hero=pastel" target="_blank" rel="noopener" class="standalone-link" id="standaloneLink" title="선택한 시안만 단독 화면으로 새 탭 열기">
@@ -499,36 +413,39 @@
       id="previewFrame"
       class="preview-frame"
       src="./landing.html?hero=pastel"
-      title="V3 · 파스텔 3D 히어로 통합 시안"
+      title="B2 · 퍼블리싱 키트 · 파스텔 3D 통합"
     ></iframe>
   </main>
 
   <script>
-    const VERSIONS = {
-      '3': {
-        chip: 'V3',
-        title: '파스텔 3D 히어로 통합 시안',
-        isNew: true,
-        type: 'landing',
-        hero: 'pastel',
-        url: './landing.html?hero=pastel',
+    const GROUPS = [
+      {
+        label: '퍼블리싱 키트 · 법인 대량구매 시안',
+        items: [
+          { id: 'b2', chip: 'B2', title: '퍼블리싱 키트 · 파스텔 3D 통합', desc: '히어로 · 이용절차 · 더 알아보기 소프트 3D 톤앤매너 통일', isNew: true, type: 'landing', hero: 'pastel', url: './landing.html?hero=pastel', openUrl: './landing.html?hero=pastel' },
+          { id: 'b1', chip: 'B1', title: '퍼블리싱 키트 · 코발트 히어로', desc: '코발트·골드 리본 히어로 + 3D 이용절차 · 더 알아보기', isNew: false, type: 'landing', hero: 'cobalt', url: './landing.html?hero=cobalt', openUrl: './landing.html?hero=cobalt' },
+          { id: 'b0', chip: 'B0', title: '기존 법인 대량구매 시안', desc: '전국 지역별 상품권 지도 · 공지사항 중심 초기 시안', isNew: false, type: 'legacy', url: './v1-legacy.html', openUrl: './v1-legacy.html' },
+        ],
       },
-      '2': {
-        chip: 'V2',
-        title: '코발트 선물상자 히어로 시안',
-        isNew: false,
-        type: 'landing',
-        hero: 'cobalt',
-        url: './landing.html?hero=cobalt',
+      {
+        label: '랜딩페이지 시안 모아보기 (V8 ~ V1)',
+        items: [
+          { id: 'v8', chip: 'V8', title: '시안 모아보기 · 파스텔 3D 통합', desc: '히어로 · 이용절차 · 더 알아보기 파스텔 3D 컨셉 통일 완성본', isNew: true, type: 'showcase', showcaseVer: 8, url: './showcase.html?embed=1&v=8', openUrl: './showcase.html?v=8' },
+          { id: 'v7', chip: 'V7', title: '코발트 선물상자와 골드 리본', desc: '코발트·골드 히어로 + 블루 입체 절차 + 캐릭터 배너', isNew: false, type: 'showcase', showcaseVer: 7, url: './showcase.html?embed=1&v=7', openUrl: './showcase.html?v=7' },
+          { id: 'v6', chip: 'V6', title: '파스텔 메인과 더 알아보기 배너', desc: '대시보드 파스텔 메인 + 파스텔 3D 절차 + 더 알아보기 추가', isNew: false, type: 'showcase', showcaseVer: 6, url: './showcase.html?embed=1&v=6', openUrl: './showcase.html?v=6' },
+          { id: 'v5', chip: 'V5', title: '파스텔 상품권 메인과 절차 아이콘', desc: '파스텔 상품권 메인 비주얼 및 4단계 3D 아이콘 적용', isNew: false, type: 'showcase', showcaseVer: 5, url: './showcase.html?embed=1&v=5', openUrl: './showcase.html?v=5' },
+          { id: 'v4', chip: 'V4', title: '이용 절차 입체 아이콘 추가', desc: '이용 절차 4단계 영역에 입체 아이콘 카드 도입', isNew: false, type: 'showcase', showcaseVer: 4, url: './showcase.html?embed=1&v=4', openUrl: './showcase.html?v=4' },
+          { id: 'v3', chip: 'V3', title: '메인에 스마트폰 추가', desc: '제로페이 블루 메인 비주얼에 모바일 화면 결합', isNew: false, type: 'showcase', showcaseVer: 3, url: './showcase.html?embed=1&v=3', openUrl: './showcase.html?v=3' },
+          { id: 'v2', chip: 'V2', title: '제로페이 블루 적용', desc: '브랜드 컬러를 레드에서 제로페이 블루로 전환', isNew: false, type: 'showcase', showcaseVer: 2, url: './showcase.html?embed=1&v=2', openUrl: './showcase.html?v=2' },
+          { id: 'v1', chip: 'V1', title: '최초 레드 시안', desc: '초기 레드 포인트 컬러 기반 랜딩페이지 시안', isNew: false, type: 'showcase', showcaseVer: 1, url: './showcase.html?embed=1&v=1', openUrl: './showcase.html?v=1' },
+        ],
       },
-      '1': {
-        chip: 'V1',
-        title: '기존 법인 대량구매 시안',
-        isNew: false,
-        type: 'legacy',
-        url: './v1-legacy.html',
-      },
-    };
+    ];
+
+    const ALL_ITEMS = GROUPS.flatMap((g) => g.items);
+    const ITEM_MAP = Object.fromEntries(ALL_ITEMS.map((item) => [item.id, item]));
+    // Legacy query compatibility (?v=3 -> b2, ?v=2 -> b1, ?v=1 -> b0)
+    const ALIAS_MAP = { '3': 'b2', '2': 'b1', '1': 'b0' };
 
     const customSelect = document.getElementById('customSelect');
     const trigger = document.getElementById('selectTrigger');
@@ -538,9 +455,34 @@
     const triggerTag = document.getElementById('triggerTag');
     const standaloneLink = document.getElementById('standaloneLink');
     const frame = document.getElementById('previewFrame');
-    const optionBtns = [...popover.querySelectorAll('.select-option')];
 
-    let currentVer = '3';
+    // Render grouped options
+    popover.innerHTML = GROUPS.map((group, gIdx) => {
+      const divider = gIdx > 0 ? '<li class="group-divider" role="separator"></li>' : '';
+      const head = `<li class="group-header" role="presentation">${group.label}</li>`;
+      const rows = group.items.map((item) => `
+        <li role="presentation">
+          <button type="button" class="select-option" role="option" data-id="${item.id}" aria-selected="${item.id === 'b2' ? 'true' : 'false'}">
+            <span class="option-left">
+              <span class="ver-chip">${item.chip}</span>
+              <span class="option-copy">
+                <span class="option-title-row">
+                  <span class="option-title">${item.title}</span>
+                  ${item.isNew ? '<span class="ver-tag">NEW</span>' : ''}
+                </span>
+                <span class="option-desc">${item.desc}</span>
+              </span>
+            </span>
+            <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </li>
+      `).join('');
+      return divider + head + rows;
+    }).join('');
+
+    const optionBtns = [...popover.querySelectorAll('.select-option')];
     let currentType = 'landing';
 
     function toggleMenu(forceOpen) {
@@ -549,50 +491,49 @@
       trigger.setAttribute('aria-expanded', String(next));
     }
 
-    function selectVersion(ver, updateHistory = true) {
-      const cfg = VERSIONS[ver] || VERSIONS['3'];
-      const resolvedVer = VERSIONS[ver] ? ver : '3';
+    function selectVersion(rawId, updateHistory = true) {
+      const normalized = String(rawId || '').toLowerCase();
+      const id = ITEM_MAP[normalized] ? normalized : (ALIAS_MAP[normalized] || 'b2');
+      const cfg = ITEM_MAP[id];
 
       triggerChip.textContent = cfg.chip;
       triggerTitle.textContent = cfg.title;
       triggerTag.hidden = !cfg.isNew;
-      standaloneLink.href = cfg.url;
+      standaloneLink.href = cfg.openUrl;
       frame.title = cfg.chip + ' · ' + cfg.title;
 
       optionBtns.forEach((btn) => {
-        btn.setAttribute('aria-selected', String(btn.dataset.ver === resolvedVer));
+        btn.setAttribute('aria-selected', String(btn.dataset.id === id));
       });
 
       if (cfg.type === 'landing' && currentType === 'landing' && frame.contentWindow) {
         frame.contentWindow.postMessage({ type: 'SET_HERO', hero: cfg.hero }, '*');
+      } else if (cfg.type === 'showcase' && currentType === 'showcase' && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'SHOW_SHOWCASE_VER', ver: cfg.showcaseVer }, '*');
       } else {
         frame.src = cfg.url;
       }
 
-      currentVer = resolvedVer;
       currentType = cfg.type;
 
       if (updateHistory && window.history && window.history.replaceState) {
         const url = new URL(window.location.href);
-        url.searchParams.set('v', resolvedVer);
+        url.searchParams.set('v', id);
         window.history.replaceState({}, '', url);
       }
     }
 
     trigger.addEventListener('click', () => toggleMenu());
-
     optionBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectVersion(btn.dataset.ver);
+        selectVersion(btn.dataset.id);
         toggleMenu(false);
         trigger.focus();
       });
     });
 
     document.addEventListener('click', (e) => {
-      if (!customSelect.contains(e.target)) {
-        toggleMenu(false);
-      }
+      if (!customSelect.contains(e.target)) toggleMenu(false);
     });
 
     document.addEventListener('keydown', (e) => {
@@ -603,10 +544,9 @@
     });
 
     (function initFromQuery() {
-      const params = new URLSearchParams(window.location.search);
-      const qv = params.get('v');
-      if (qv && VERSIONS[qv]) {
-        currentType = ''; // ensure initial src matches query
+      const qv = new URLSearchParams(window.location.search).get('v');
+      if (qv) {
+        currentType = '';
         selectVersion(qv, false);
       }
     })();
