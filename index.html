@@ -3,382 +3,613 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>제로페이 모바일상품권 대량구매시스템</title>
+  <title>제로페이 랜딩페이지 시안 모아보기</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    :root {
+      --bar-bg-start: #0E1629;
+      --bar-bg-mid: #152243;
+      --bar-bg-end: #101A34;
+      --accent: #3A49C6;
+      --accent-soft: #EEF1FF;
+      --accent-text: #2738B0;
+      --mint-soft: #E6F9F1;
+      --mint-text: #0D855A;
+      --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      background: #F8FAFC;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== 상단 시안 스위처 헤더 ==================== */
+    .preview-topbar {
+      position: relative;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 8px clamp(16px, 3.5vw, 44px);
+      background: linear-gradient(90deg, var(--bar-bg-start) 0%, var(--bar-bg-mid) 52%, var(--bar-bg-end) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 4px 16px rgba(8, 13, 28, 0.16);
+      color: #FFFFFF;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(99, 122, 255, 0.18);
+      border: 1px solid rgba(145, 164, 255, 0.26);
+      color: #B9C7FF;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .topbar-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5EEAD4;
+      box-shadow: 0 0 8px rgba(94, 234, 212, 0.8);
+    }
+
+    .topbar-title {
+      font-size: clamp(15px, 1.5vw, 18px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .switcher-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #9FB0CC;
+      letter-spacing: -0.01em;
+      margin-right: 2px;
+    }
+
+    /* ==================== 세련된 커스텀 셀렉트박스 ==================== */
+    .custom-select {
+      position: relative;
+    }
+
+    .select-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 38px;
+      min-width: 318px;
+      padding: 0 12px 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: #FFFFFF;
+      color: #151D30;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(7, 12, 26, 0.24);
+      transition: box-shadow 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .select-trigger:hover {
+      border-color: #C7D2FE;
+      box-shadow: 0 4px 14px rgba(7, 12, 26, 0.3), 0 0 0 3px rgba(114, 134, 255, 0.22);
+    }
+
+    .select-trigger[aria-expanded="true"] {
+      border-color: #818CF8;
+      box-shadow: 0 6px 18px rgba(7, 12, 26, 0.32), 0 0 0 3px rgba(114, 134, 255, 0.34);
+    }
+
+    .select-trigger:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.65);
+    }
+
+    .trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ver-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trigger-text {
+      font-size: 13.5px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #141B2D;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ver-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .ver-tag[hidden] {
+      display: none;
+    }
+
+    .trigger-chevron {
+      width: 16px;
+      height: 16px;
+      color: #64748B;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s ease;
+    }
+
+    .select-trigger[aria-expanded="true"] .trigger-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    /* 드롭다운 팝오버 패널 */
+    .select-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 366px;
+      max-width: calc(100vw - 24px);
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 22px 48px -10px rgba(15, 23, 42, 0.28), 0 6px 16px rgba(15, 23, 42, 0.08);
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.985);
+      transform-origin: top right;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s;
+    }
+
+    .select-popover.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .select-option + .select-option {
+      margin-top: 2px;
+    }
+
+    .select-option:hover {
+      background: #F5F7FC;
+    }
+
+    .select-option[aria-selected="true"] {
+      background: #F1F4FF;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .select-option[aria-selected="true"] .ver-chip {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .option-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .option-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .option-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #161E31;
+    }
+
+    .select-option[aria-selected="true"] .option-title {
+      color: var(--accent-text);
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: #64748B;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    .option-check {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .select-option[aria-selected="true"] .option-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 단독 열기 보조 버튼 */
+    .standalone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #DCE5F7;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .standalone-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    /* ==================== 시안 뷰어 프레임 ==================== */
+    .preview-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    .preview-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 720px) {
+      .preview-topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+
+      .topbar-pill {
+        display: none;
+      }
+
+      .topbar-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .switcher-label {
+        display: none;
+      }
+
+      .custom-select {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .select-trigger {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .select-popover {
+        left: 0;
+        right: auto;
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- 1. 상단 메뉴 (GNB) -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-logo" aria-label="제로페이 모바일상품권 홈">
-        <img src="./assets/images/logo-top.png" alt="제로페이 모바일상품권" />
-      </a>
-
-      <nav class="gnb-nav" aria-label="주 메뉴">
-        <a href="#hero">상품권 안내</a>
-        <a href="#process">이용방법</a>
-        <a href="#notice">FAQ</a>
-        <a href="#support">고객센터</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="btn btn-outline" onclick="openActionModal('기업·기관 로그인', '등록된 사업자 아이디와 비밀번호로 로그인하여 대량구매 및 발송 내역을 관리할 수 있습니다.')">로그인</button>
-        <button type="button" class="btn btn-primary" onclick="openActionModal('모바일상품권 대량구매 신청', '기업·기관 회원가입 및 승인 완료 후 원하시는 권종과 수량을 선택해 대량구매를 진행하실 수 있습니다.')">구매 신청</button>
-      </div>
-
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">≡</button>
+  <header class="preview-topbar">
+    <div class="topbar-brand">
+      <span class="topbar-pill"><span class="topbar-pill-dot" aria-hidden="true"></span>PREVIEW</span>
+      <h1 class="topbar-title">제로페이 랜딩페이지 시안 모아보기</h1>
     </div>
 
-    <div class="mobile-drawer" id="mobileDrawer">
-      <nav class="mobile-drawer-links" aria-label="모바일 메뉴">
-        <a href="#hero" onclick="closeMobileMenu()">상품권 안내</a>
-        <a href="#process" onclick="closeMobileMenu()">이용방법</a>
-        <a href="#notice" onclick="closeMobileMenu()">FAQ</a>
-        <a href="#support" onclick="closeMobileMenu()">고객센터</a>
-      </nav>
-      <div class="mobile-drawer-actions">
-        <button type="button" class="btn btn-outline" onclick="closeMobileMenu(); openActionModal('기업·기관 로그인', '등록된 사업자 아이디로 로그인할 수 있습니다.')">로그인</button>
-        <button type="button" class="btn btn-primary" onclick="closeMobileMenu(); openActionModal('모바일상품권 대량구매 신청', '기업·기관 전용 대량구매 신청 화면으로 이동합니다.')">구매 신청</button>
+    <div class="topbar-controls">
+      <span class="switcher-label" id="switcherLabel">시안 선택</span>
+
+      <div class="custom-select" id="customSelect">
+        <button
+          type="button"
+          class="select-trigger"
+          id="selectTrigger"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-labelledby="switcherLabel triggerTitle"
+        >
+          <span class="trigger-main">
+            <span class="ver-chip" id="triggerChip">V3</span>
+            <span class="trigger-text" id="triggerTitle">파스텔 3D 히어로 통합 시안</span>
+            <span class="ver-tag" id="triggerTag">NEW</span>
+          </span>
+          <svg class="trigger-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5.5 7.75L10 12.25L14.5 7.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <ul class="select-popover" id="selectPopover" role="listbox" aria-labelledby="switcherLabel">
+          <li role="presentation">
+            <button type="button" class="select-option" role="option" data-ver="3" aria-selected="true">
+              <span class="option-left">
+                <span class="ver-chip">V3</span>
+                <span class="option-copy">
+                  <span class="option-title-row">
+                    <span class="option-title">파스텔 3D 히어로 통합 시안</span>
+                    <span class="ver-tag">NEW</span>
+                  </span>
+                  <span class="option-desc">히어로 · 이용절차 · 더 알아보기 소프트 3D 톤앤매너 통일</span>
+                </span>
+              </span>
+              <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </li>
+
+          <li role="presentation">
+            <button type="button" class="select-option" role="option" data-ver="2" aria-selected="false">
+              <span class="option-left">
+                <span class="ver-chip">V2</span>
+                <span class="option-copy">
+                  <span class="option-title-row">
+                    <span class="option-title">코발트 선물상자 히어로 시안</span>
+                  </span>
+                  <span class="option-desc">코발트·골드 리본 히어로 + 3D 이용절차 · 더 알아보기</span>
+                </span>
+              </span>
+              <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </li>
+
+          <li role="presentation">
+            <button type="button" class="select-option" role="option" data-ver="1" aria-selected="false">
+              <span class="option-left">
+                <span class="ver-chip">V1</span>
+                <span class="option-copy">
+                  <span class="option-title-row">
+                    <span class="option-title">기존 법인 대량구매 시안</span>
+                  </span>
+                  <span class="option-desc">전국 지역별 상품권 지도 · 공지사항 중심 초기 시안</span>
+                </span>
+              </span>
+              <svg class="option-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </li>
+        </ul>
       </div>
+
+      <a href="./landing.html?hero=pastel" target="_blank" rel="noopener" class="standalone-link" id="standaloneLink" title="선택한 시안만 단독 화면으로 새 탭 열기">
+        <span>단독 보기</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 2. 메인 비주얼 (Hero) -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <span class="hero-badge">기업·기관 전용 대량구매</span>
-          <h1 class="hero-title">기업·기관을 위한<br />모바일상품권 대량구매</h1>
-          <p class="hero-subtitle">간편한 신청부터 대량 발송 관리까지 한 번에</p>
-          <div class="hero-cta-wrap">
-            <button type="button" class="btn btn-hero" onclick="openActionModal('모바일상품권 대량구매 신청', '기업·기관 회원가입 및 구비서류 승인 후 즉시 대량구매 및 예약 발송이 가능합니다.')">
-              구매 신청하기 <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <div class="hero-meta">
-            <span>↗ 누적 구매 12,000+ 기업</span>
-            <span class="hero-meta-divider" aria-hidden="true">|</span>
-            <span>신속한 발송 처리</span>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <img src="./assets/images/hero-3d.png" alt="제로페이 모바일상품권 대량구매 3D 블루 기프트 비주얼" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 이용 절차 (4-Step Process) -->
-    <section class="process-section" id="process">
-      <div class="container">
-        <div class="section-head-left process-head">
-          <p class="section-eyebrow">PROCESS</p>
-          <h2 class="section-title">이용 절차</h2>
-          <p class="section-desc">회원가입부터 모바일 발송·내역 관리까지 4단계로 간편하게 이용해 보세요.</p>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-card">
-            <div class="process-thumb">
-              <img src="./assets/images/step-1.png" alt="회원가입 및 승인신청 3D 일러스트" />
-            </div>
-            <div class="process-body">
-              <h3 class="process-card-title">
-                <span class="process-step-num" aria-hidden="true">1</span>
-                <span>회원가입 및 승인신청</span>
-              </h3>
-              <p class="process-card-desc">기업·기관 담당자 회원가입 후<br />서비스 이용 승인을 신청해 주세요.</p>
-              <button type="button" class="process-card-link" onclick="openActionModal('기업·기관 회원가입 및 승인신청', '기업·기관 담당자 회원가입 후 사업자등록증 등 구비서류를 등록하시면 확인 후 신속하게 이용 승인이 완료됩니다.')">
-                회원가입 하기
-              </button>
-            </div>
-          </article>
-
-          <article class="process-card">
-            <div class="process-thumb">
-              <img src="./assets/images/step-2.png" alt="상품권 구매 3D 일러스트" />
-            </div>
-            <div class="process-body">
-              <h3 class="process-card-title">
-                <span class="process-step-num" aria-hidden="true">2</span>
-                <span>상품권 구매</span>
-              </h3>
-              <p class="process-card-desc">구매 가능한 상품권을 확인하고<br />필요한 상품권을 구매해 주세요.</p>
-            </div>
-          </article>
-
-          <article class="process-card">
-            <div class="process-thumb">
-              <img src="./assets/images/step-3.png" alt="상품권 발송 3D 일러스트" />
-            </div>
-            <div class="process-body">
-              <h3 class="process-card-title">
-                <span class="process-step-num" aria-hidden="true">3</span>
-                <span>상품권 발송</span>
-              </h3>
-              <p class="process-card-desc">구매한 상품권을 대상자에게<br />모바일로 전해 주세요.</p>
-            </div>
-          </article>
-
-          <article class="process-card">
-            <div class="process-thumb">
-              <img src="./assets/images/step-4.png" alt="발송관리 3D 일러스트" />
-            </div>
-            <div class="process-body">
-              <h3 class="process-card-title">
-                <span class="process-step-num" aria-hidden="true">4</span>
-                <span>발송관리</span>
-              </h3>
-              <p class="process-card-desc">상품권 발송 이후에도<br />발송내역을 확인하고 관리해 주세요.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 공지사항 · 고객지원 -->
-    <section class="support-section" id="notice">
-      <div class="container support-grid">
-        <div class="notice-card">
-          <div class="notice-header">
-            <h2 class="notice-title">공지사항</h2>
-            <a href="#notice" class="notice-more" onclick="event.preventDefault(); showToast('공지사항 전체 목록 화면으로 이동합니다.')">더보기 →</a>
-          </div>
-
-          <ul class="notice-list">
-            <li class="notice-item">
-              <button type="button" class="notice-btn" onclick="openNoticeModal('모바일상품권 대량구매 시스템 정기점검 안내', '2026.12.01', '안정적인 서비스 제공을 위해 시스템 정기점검이 진행됩니다. 점검 시간 동안 로그인 및 대량 발송 기능이 일시 중단되오니 이용에 참고 부탁드립니다.')">
-                <span class="notice-left">
-                  <span class="notice-badge">공지</span>
-                  <span class="notice-text">모바일상품권 대량구매 시스템 정기점검 안내</span>
-                </span>
-                <span class="notice-date">2026.12.01</span>
-              </button>
-            </li>
-            <li class="notice-item">
-              <button type="button" class="notice-btn" onclick="openNoticeModal('기업·기관 회원 승인 서류 제출 방법 안내', '2026.11.24', '회원가입 후 사업자등록증 사본 및 담당자 재직증명서를 마이페이지에서 업로드하시면 영업일 기준 1~2시간 이내 승인 처리됩니다.')">
-                <span class="notice-left">
-                  <span class="notice-badge">안내</span>
-                  <span class="notice-text">기업·기관 회원 승인 서류 제출 방법 안내</span>
-                </span>
-                <span class="notice-date">2026.11.24</span>
-              </button>
-            </li>
-            <li class="notice-item">
-              <button type="button" class="notice-btn" onclick="openNoticeModal('법인카드 결제 및 세금계산서 발급 기준 안내', '2026.11.15', '모바일상품권 대량구매 결제 시 법인카드 및 가상계좌 입금이 가능하며, 증빙 서류(거래명세서·구매확인서)는 구매 완료 즉시 출력하실 수 있습니다.')">
-                <span class="notice-left">
-                  <span class="notice-badge">안내</span>
-                  <span class="notice-text">법인카드 결제 및 세금계산서 발급 기준 안내</span>
-                </span>
-                <span class="notice-date">2026.11.15</span>
-              </button>
-            </li>
-            <li class="notice-item">
-              <button type="button" class="notice-btn" onclick="openNoticeModal('대량 발송용 엑셀 업로드 양식 업데이트', '2026.11.03', '수신자 전화번호 자동 검증 기능이 강화된 신규 엑셀 양식이 배포되었습니다. 대량 발송 등록 화면에서 최신 양식을 내려받아 사용해 주세요.')">
-                <span class="notice-left">
-                  <span class="notice-badge">공지</span>
-                  <span class="notice-text">대량 발송용 엑셀 업로드 양식 업데이트</span>
-                </span>
-                <span class="notice-date">2026.11.03</span>
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        <div class="support-stack" id="support">
-          <a href="tel:1670-0136" class="support-item-card">
-            <div class="support-icon">
-              <img src="./assets/images/icon-phone.png" alt="전화문의 아이콘" />
-            </div>
-            <div class="support-info">
-              <span class="support-label">전화문의</span>
-              <strong class="support-value">1670-0136</strong>
-              <span class="support-sub">평일 09:00 ~ 18:00</span>
-            </div>
-          </a>
-
-          <button type="button" class="support-item-card" onclick="copyEmail('biz@zeropaypoint.or.kr')">
-            <div class="support-icon">
-              <img src="./assets/images/icon-mail.png" alt="이메일문의 아이콘" />
-            </div>
-            <div class="support-info">
-              <span class="support-label">이메일문의</span>
-              <strong class="support-value">biz@zeropaypoint.or.kr</strong>
-              <span class="support-sub">영업일 기준 순차 답변</span>
-            </div>
-          </button>
-
-          <button type="button" class="support-item-card" onclick="openActionModal('카카오톡 1:1 채팅 상담', '평일 09:00 ~ 18:00 동안 카카오톡 채널을 통해 실시간 대량구매 상담을 받으실 수 있습니다.')">
-            <div class="support-icon">
-              <img src="./assets/images/icon-kakao.png" alt="카카오톡상담 아이콘" />
-            </div>
-            <div class="support-info">
-              <span class="support-label">카카오톡상담</span>
-              <strong class="support-value">실시간 1:1 채팅 상담 →</strong>
-              <span class="support-sub">평일 09:00 ~ 18:00 운영</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 제로페이 더 알아보기 -->
-    <section class="more-info-section" id="more-info">
-      <div class="container">
-        <div class="section-head-left">
-          <p class="section-eyebrow">MORE INFO</p>
-          <h2 class="section-title-sm">제로페이 더 알아보기</h2>
-          <p class="section-desc-sm">소상공인과 기업을 위한 제로페이의 다양한 지원 서비스와 새 소식을 확인해 보세요.</p>
-        </div>
-
-        <div class="more-grid">
-          <a href="#more-info" class="more-card" onclick="event.preventDefault(); showToast('제로페이 가맹점 신청 페이지로 이동합니다.')">
-            <div class="more-card-thumb">
-              <img src="./assets/images/more-1.png" alt="제로페이 가맹점 신청하기 3D 일러스트" />
-            </div>
-            <div class="more-card-footer">
-              <div class="more-card-copy">
-                <span class="more-card-tag">가맹점 안내</span>
-                <span class="more-card-title">제로페이 가맹점 신청하기</span>
-              </div>
-              <span class="more-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a href="#more-info" class="more-card" onclick="event.preventDefault(); showToast('소상공인 풍수해보험 안내 페이지로 이동합니다.')">
-            <div class="more-card-thumb">
-              <img src="./assets/images/more-2.png" alt="소상공인 풍수해보험 안내 3D 일러스트" />
-            </div>
-            <div class="more-card-footer">
-              <div class="more-card-copy">
-                <span class="more-card-tag">지원 혜택</span>
-                <span class="more-card-title">소상공인 풍수해보험 안내</span>
-              </div>
-              <span class="more-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a href="#more-info" class="more-card" onclick="event.preventDefault(); showToast('이달의 제로페이 소식 페이지로 이동합니다.')">
-            <div class="more-card-thumb">
-              <img src="./assets/images/more-3.png" alt="이달의 제로페이 소식 3D 일러스트" />
-            </div>
-            <div class="more-card-footer">
-              <div class="more-card-copy">
-                <span class="more-card-tag">뉴스 · 이벤트</span>
-                <span class="more-card-title">이달의 제로페이 소식</span>
-              </div>
-              <span class="more-card-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
+  <main class="preview-stage">
+    <iframe
+      id="previewFrame"
+      class="preview-frame"
+      src="./landing.html?hero=pastel"
+      title="V3 · 파스텔 3D 히어로 통합 시안"
+    ></iframe>
   </main>
 
-  <!-- 6. 하단 영역 (Footer) -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-logo">
-        <img src="./assets/images/logo-footer.png" alt="제로페이 모바일상품권" />
-      </div>
-
-      <div class="footer-links">
-        <a href="#top" onclick="event.preventDefault(); showToast('이용약관 팝업을 표시합니다.')">이용약관</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a href="#top" class="strong" onclick="event.preventDefault(); showToast('개인정보처리방침 팝업을 표시합니다.')">개인정보처리방침</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a href="#support">고객센터</a>
-        <span class="footer-sep" aria-hidden="true">|</span>
-        <a href="#notice">공지사항</a>
-      </div>
-
-      <div class="footer-meta">
-        <p>한국간편결제진흥원 &nbsp;|&nbsp; 대표자: 최동근 &nbsp;|&nbsp; 사업자등록번호: 107-82-12345</p>
-        <p>서울특별시 중구 남대문로 84 &nbsp;|&nbsp; 고객센터: 1670-0136</p>
-      </div>
-
-      <p class="footer-copy">Copyright © Zeropay All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- 공통 안내 모달 -->
-  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeModal()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 class="modal-title" id="modalTitle">안내</h3>
-        <button type="button" class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
-      </div>
-      <p class="modal-date" id="modalDate" style="display:none;"></p>
-      <p class="modal-body" id="modalBody"></p>
-    </div>
-  </div>
-
-  <!-- 토스트 알림 -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
+    const VERSIONS = {
+      '3': {
+        chip: 'V3',
+        title: '파스텔 3D 히어로 통합 시안',
+        isNew: true,
+        type: 'landing',
+        hero: 'pastel',
+        url: './landing.html?hero=pastel',
+      },
+      '2': {
+        chip: 'V2',
+        title: '코발트 선물상자 히어로 시안',
+        isNew: false,
+        type: 'landing',
+        hero: 'cobalt',
+        url: './landing.html?hero=cobalt',
+      },
+      '1': {
+        chip: 'V1',
+        title: '기존 법인 대량구매 시안',
+        isNew: false,
+        type: 'legacy',
+        url: './v1-legacy.html',
+      },
+    };
 
-    mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-      mobileMenuBtn.textContent = isOpen ? '✕' : '≡';
-    });
+    const customSelect = document.getElementById('customSelect');
+    const trigger = document.getElementById('selectTrigger');
+    const popover = document.getElementById('selectPopover');
+    const triggerChip = document.getElementById('triggerChip');
+    const triggerTitle = document.getElementById('triggerTitle');
+    const triggerTag = document.getElementById('triggerTag');
+    const standaloneLink = document.getElementById('standaloneLink');
+    const frame = document.getElementById('previewFrame');
+    const optionBtns = [...popover.querySelectorAll('.select-option')];
 
-    function closeMobileMenu() {
-      mobileDrawer.classList.remove('open');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mobileMenuBtn.textContent = '≡';
+    let currentVer = '3';
+    let currentType = 'landing';
+
+    function toggleMenu(forceOpen) {
+      const next = typeof forceOpen === 'boolean' ? forceOpen : !popover.classList.contains('open');
+      popover.classList.toggle('open', next);
+      trigger.setAttribute('aria-expanded', String(next));
     }
 
-    function openNoticeModal(title, date, body) {
-      document.getElementById('modalTitle').textContent = title;
-      const dateEl = document.getElementById('modalDate');
-      dateEl.textContent = '등록일: ' + date;
-      dateEl.style.display = 'block';
-      document.getElementById('modalBody').textContent = body;
-      document.getElementById('infoModal').classList.add('open');
-    }
+    function selectVersion(ver, updateHistory = true) {
+      const cfg = VERSIONS[ver] || VERSIONS['3'];
+      const resolvedVer = VERSIONS[ver] ? ver : '3';
 
-    function openActionModal(title, body) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalDate').style.display = 'none';
-      document.getElementById('modalBody').textContent = body;
-      document.getElementById('infoModal').classList.add('open');
-    }
+      triggerChip.textContent = cfg.chip;
+      triggerTitle.textContent = cfg.title;
+      triggerTag.hidden = !cfg.isNew;
+      standaloneLink.href = cfg.url;
+      frame.title = cfg.chip + ' · ' + cfg.title;
 
-    function closeModal() {
-      document.getElementById('infoModal').classList.remove('open');
-    }
+      optionBtns.forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.dataset.ver === resolvedVer));
+      });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-    }
-
-    function copyEmail(email) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => {
-          showToast('이메일 주소(' + email + ')가 복사되었습니다.');
-        }).catch(() => {
-          showToast('이메일: ' + email);
-        });
+      if (cfg.type === 'landing' && currentType === 'landing' && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'SET_HERO', hero: cfg.hero }, '*');
       } else {
-        showToast('이메일: ' + email);
+        frame.src = cfg.url;
+      }
+
+      currentVer = resolvedVer;
+      currentType = cfg.type;
+
+      if (updateHistory && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', resolvedVer);
+        window.history.replaceState({}, '', url);
       }
     }
+
+    trigger.addEventListener('click', () => toggleMenu());
+
+    optionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectVersion(btn.dataset.ver);
+        toggleMenu(false);
+        trigger.focus();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!customSelect.contains(e.target)) {
+        toggleMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popover.classList.contains('open')) {
+        toggleMenu(false);
+        trigger.focus();
+      }
+    });
+
+    (function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const qv = params.get('v');
+      if (qv && VERSIONS[qv]) {
+        currentType = ''; // ensure initial src matches query
+        selectVersion(qv, false);
+      }
+    })();
   </script>
 </body>
 </html>
