@@ -389,8 +389,8 @@
           aria-labelledby="switcherLabel triggerTitle"
         >
           <span class="trigger-main">
-            <span class="ver-chip" id="triggerChip">B2</span>
-            <span class="trigger-text" id="triggerTitle">퍼블리싱 키트 · 파스텔 3D 통합</span>
+            <span class="ver-chip" id="triggerChip">B3</span>
+            <span class="trigger-text" id="triggerTitle">퍼블리싱 키트 · 코발트 3D 통합</span>
             <span class="ver-tag" id="triggerTag">NEW</span>
           </span>
           <svg class="trigger-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -401,7 +401,7 @@
         <ul class="select-popover" id="selectPopover" role="listbox" aria-labelledby="switcherLabel"></ul>
       </div>
 
-      <a href="./landing.html?hero=pastel" target="_blank" rel="noopener" class="standalone-link" id="standaloneLink" title="선택한 시안만 단독 화면으로 새 탭 열기">
+      <a href="./landing.html?theme=cobalt-unified" target="_blank" rel="noopener" class="standalone-link" id="standaloneLink" title="선택한 시안만 단독 화면으로 새 탭 열기">
         <span>단독 보기</span>
         <span aria-hidden="true">↗</span>
       </a>
@@ -412,8 +412,8 @@
     <iframe
       id="previewFrame"
       class="preview-frame"
-      src="./landing.html?hero=pastel"
-      title="B2 · 퍼블리싱 키트 · 파스텔 3D 통합"
+      src="./landing.html?theme=cobalt-unified"
+      title="B3 · 퍼블리싱 키트 · 코발트 3D 통합"
     ></iframe>
   </main>
 
@@ -422,8 +422,9 @@
       {
         label: '퍼블리싱 키트 · 법인 대량구매 시안',
         items: [
-          { id: 'b2', chip: 'B2', title: '퍼블리싱 키트 · 파스텔 3D 통합', desc: '히어로 · 이용절차 · 더 알아보기 소프트 3D 톤앤매너 통일', isNew: true, type: 'landing', hero: 'pastel', url: './landing.html?hero=pastel', openUrl: './landing.html?hero=pastel' },
-          { id: 'b1', chip: 'B1', title: '퍼블리싱 키트 · 코발트 히어로', desc: '코발트·골드 리본 히어로 + 3D 이용절차 · 더 알아보기', isNew: false, type: 'landing', hero: 'cobalt', url: './landing.html?hero=cobalt', openUrl: './landing.html?hero=cobalt' },
+          { id: 'b3', chip: 'B3', title: '퍼블리싱 키트 · 코발트 3D 통합', desc: '코발트·골드 히어로 중심 이용절차 · 더 알아보기 3D 컨셉 통일', isNew: true, type: 'landing', theme: 'cobalt-unified', url: './landing.html?theme=cobalt-unified', openUrl: './landing.html?theme=cobalt-unified' },
+          { id: 'b2', chip: 'B2', title: '퍼블리싱 키트 · 파스텔 3D 통합', desc: '파스텔 매트 3D 히어로 · 이용절차 · 더 알아보기 컨셉 통일', isNew: false, type: 'landing', theme: 'pastel', url: './landing.html?theme=pastel', openUrl: './landing.html?theme=pastel' },
+          { id: 'b1', chip: 'B1', title: '퍼블리싱 키트 · 코발트 히어로', desc: '코발트·골드 리본 히어로 + 파스텔 3D 이용절차 · 더 알아보기', isNew: false, type: 'landing', theme: 'cobalt', url: './landing.html?theme=cobalt', openUrl: './landing.html?theme=cobalt' },
           { id: 'b0', chip: 'B0', title: '기존 법인 대량구매 시안', desc: '전국 지역별 상품권 지도 · 공지사항 중심 초기 시안', isNew: false, type: 'legacy', url: './v1-legacy.html', openUrl: './v1-legacy.html' },
         ],
       },
@@ -462,7 +463,7 @@
       const head = `<li class="group-header" role="presentation">${group.label}</li>`;
       const rows = group.items.map((item) => `
         <li role="presentation">
-          <button type="button" class="select-option" role="option" data-id="${item.id}" aria-selected="${item.id === 'b2' ? 'true' : 'false'}">
+          <button type="button" class="select-option" role="option" data-id="${item.id}" aria-selected="${item.id === 'b3' ? 'true' : 'false'}">
             <span class="option-left">
               <span class="ver-chip">${item.chip}</span>
               <span class="option-copy">
@@ -493,7 +494,7 @@
 
     function selectVersion(rawId, updateHistory = true) {
       const normalized = String(rawId || '').toLowerCase();
-      const id = ITEM_MAP[normalized] ? normalized : (ALIAS_MAP[normalized] || 'b2');
+      const id = ITEM_MAP[normalized] ? normalized : (ALIAS_MAP[normalized] || 'b3');
       const cfg = ITEM_MAP[id];
 
       triggerChip.textContent = cfg.chip;
@@ -507,7 +508,7 @@
       });
 
       if (cfg.type === 'landing' && currentType === 'landing' && frame.contentWindow) {
-        frame.contentWindow.postMessage({ type: 'SET_HERO', hero: cfg.hero }, '*');
+        frame.contentWindow.postMessage({ type: 'SET_THEME', theme: cfg.theme }, '*');
       } else if (cfg.type === 'showcase' && currentType === 'showcase' && frame.contentWindow) {
         frame.contentWindow.postMessage({ type: 'SHOW_SHOWCASE_VER', ver: cfg.showcaseVer }, '*');
       } else {

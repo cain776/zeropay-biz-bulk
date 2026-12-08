@@ -32,6 +32,19 @@
   --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }
 
+/* B3: 코발트·골드 3D 히어로 중심 통합 테마 토큰 */
+body[data-theme="cobalt-unified"] {
+  --brand-primary: #2640C8;
+  --brand-primary-hover: #172B9A;
+  --brand-primary-soft: #E6EEFF;
+  --hero-bg-start: #F6F8FD;
+  --hero-bg-end: #DCE8FD;
+  --illust-bg-start: #F5F8FF;
+  --illust-bg-end: #E8EFFD;
+  --step-badge-bg: #E5ECFD;
+  --step-badge-text: #1A31A6;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;

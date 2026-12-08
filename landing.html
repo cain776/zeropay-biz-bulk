@@ -83,7 +83,7 @@
         <div class="process-grid">
           <article class="process-card">
             <div class="process-thumb">
-              <img src="./assets/images/step-1.png" alt="회원가입 및 승인신청 3D 일러스트" />
+              <img id="stepImg1" src="./assets/images/step-1.png" alt="회원가입 및 승인신청 3D 일러스트" />
             </div>
             <div class="process-body">
               <h3 class="process-card-title">
@@ -99,7 +99,7 @@
 
           <article class="process-card">
             <div class="process-thumb">
-              <img src="./assets/images/step-2.png" alt="상품권 구매 3D 일러스트" />
+              <img id="stepImg2" src="./assets/images/step-2.png" alt="상품권 구매 3D 일러스트" />
             </div>
             <div class="process-body">
               <h3 class="process-card-title">
@@ -112,7 +112,7 @@
 
           <article class="process-card">
             <div class="process-thumb">
-              <img src="./assets/images/step-3.png" alt="상품권 발송 3D 일러스트" />
+              <img id="stepImg3" src="./assets/images/step-3.png" alt="상품권 발송 3D 일러스트" />
             </div>
             <div class="process-body">
               <h3 class="process-card-title">
@@ -125,7 +125,7 @@
 
           <article class="process-card">
             <div class="process-thumb">
-              <img src="./assets/images/step-4.png" alt="발송관리 3D 일러스트" />
+              <img id="stepImg4" src="./assets/images/step-4.png" alt="발송관리 3D 일러스트" />
             </div>
             <div class="process-body">
               <h3 class="process-card-title">
@@ -237,7 +237,7 @@
         <div class="more-grid">
           <a href="#more-info" class="more-card" onclick="event.preventDefault(); showToast('제로페이 가맹점 신청 페이지로 이동합니다.')">
             <div class="more-card-thumb">
-              <img src="./assets/images/more-1.png" alt="제로페이 가맹점 신청하기 3D 일러스트" />
+              <img id="moreImg1" src="./assets/images/more-1.png" alt="제로페이 가맹점 신청하기 3D 일러스트" />
             </div>
             <div class="more-card-footer">
               <div class="more-card-copy">
@@ -250,7 +250,7 @@
 
           <a href="#more-info" class="more-card" onclick="event.preventDefault(); showToast('소상공인 풍수해보험 안내 페이지로 이동합니다.')">
             <div class="more-card-thumb">
-              <img src="./assets/images/more-2.png" alt="소상공인 풍수해보험 안내 3D 일러스트" />
+              <img id="moreImg2" src="./assets/images/more-2.png" alt="소상공인 풍수해보험 안내 3D 일러스트" />
             </div>
             <div class="more-card-footer">
               <div class="more-card-copy">
@@ -263,7 +263,7 @@
 
           <a href="#more-info" class="more-card" onclick="event.preventDefault(); showToast('이달의 제로페이 소식 페이지로 이동합니다.')">
             <div class="more-card-thumb">
-              <img src="./assets/images/more-3.png" alt="이달의 제로페이 소식 3D 일러스트" />
+              <img id="moreImg3" src="./assets/images/more-3.png" alt="이달의 제로페이 소식 3D 일러스트" />
             </div>
             <div class="more-card-footer">
               <div class="more-card-copy">
@@ -380,24 +380,42 @@
       }
     }
 
-    function applyHeroVariant(variant) {
+    function applyLandingTheme(mode) {
       const heroImg = document.getElementById('heroVisualImg');
-      if (!heroImg) return;
-      if (variant === 'cobalt') {
-        heroImg.src = './assets/images/hero-3d-cobalt.png';
-        heroImg.alt = '제로페이 모바일상품권 코발트 선물상자 및 골드 리본 3D 비주얼';
-      } else {
-        heroImg.src = './assets/images/hero-3d.png';
-        heroImg.alt = '제로페이 모바일상품권 파스텔 매트 3D 비주얼';
+      const useCobaltHero = (mode === 'cobalt' || mode === 'cobalt-unified');
+      const useCobaltSet = (mode === 'cobalt-unified');
+
+      document.body.setAttribute('data-theme', useCobaltSet ? 'cobalt-unified' : 'pastel');
+
+      if (heroImg) {
+        heroImg.src = useCobaltHero ? './assets/images/hero-3d-cobalt.png' : './assets/images/hero-3d.png';
+        heroImg.alt = useCobaltHero
+          ? '제로페이 모바일상품권 코발트 선물상자 및 골드 리본 3D 비주얼'
+          : '제로페이 모바일상품권 파스텔 매트 3D 비주얼';
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('stepImg' + i);
+        if (el) {
+          el.src = useCobaltSet ? `./assets/images/step-${i}-cobalt.png` : `./assets/images/step-${i}.png`;
+        }
+      }
+
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('moreImg' + i);
+        if (el) {
+          el.src = useCobaltSet ? `./assets/images/more-${i}-cobalt.png` : `./assets/images/more-${i}.png`;
+        }
       }
     }
 
     (function initHeroVariant() {
       const params = new URLSearchParams(window.location.search);
-      applyHeroVariant(params.get('hero') === 'cobalt' ? 'cobalt' : 'pastel');
+      const themeParam = params.get('theme') || params.get('hero') || 'pastel';
+      applyLandingTheme(themeParam);
       window.addEventListener('message', (e) => {
-        if (e.data && e.data.type === 'SET_HERO') {
-          applyHeroVariant(e.data.hero);
+        if (e.data && (e.data.type === 'SET_HERO' || e.data.type === 'SET_THEME')) {
+          applyLandingTheme(e.data.theme || e.data.hero);
         }
       });
     })();
